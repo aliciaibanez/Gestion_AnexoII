@@ -14,7 +14,8 @@ from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
+MEDIA_URL = '/plantilla/'
+MEDIA_ROOT = BASE_DIR / 'plantilla'
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
@@ -48,6 +49,7 @@ INSTALLED_APPS = [
     'resultados_aprendizaje',
     'periodos_formacion',
     'planificacion_ra',
+    'anexoII',
 ]
 
 MIDDLEWARE = [

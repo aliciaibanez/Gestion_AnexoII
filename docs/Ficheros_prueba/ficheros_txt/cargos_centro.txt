@@ -1,0 +1,4 @@
+id_centro,id_persona,curso_academico,tipo_cargo
+1,2,2024-2025,DIRECTOR
+1,5,2024-2025,TUTOR_CENTRO
+2,3,2024-2025,DIRECTOR

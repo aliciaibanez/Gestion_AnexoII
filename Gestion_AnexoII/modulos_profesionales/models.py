@@ -3,35 +3,30 @@ from ciclos_formativos.models import CiclosFormativos
 
 
 class ModulosProfesionales(models.Model):
-    id_modulo = models.AutoField(primary_key=True) # Clave primaria
-    
-    # Relación muchos a uno con CiclosFormativos (Un ciclo, varios módulos)
+    id_modulo = models.AutoField(primary_key=True)
+
     id_ciclo = models.ForeignKey(
-        CiclosFormativos, # Relación
+        CiclosFormativos,
         on_delete=models.DO_NOTHING,
-        db_column='id_ciclo',
+        db_column="id_ciclo",
         blank=True,
-        null=True
+        null=True,
     )
 
-    codigo_modulo = models.CharField(
-        max_length=20,
-        blank=True,
-        null=True
-    )
+    codigo_modulo = models.CharField(max_length=20, blank=True, null=True)
 
-    nombre_modulo = models.CharField(
-        max_length=255,
-        blank=True,
-        null=True
-    )
+    nombre_modulo = models.CharField(max_length=255, blank=True, null=True)
 
-
-    # Nombre de la tabla en la base de datos
     class Meta:
-        db_table = 'modulos_profesionales'
+        """
+        Configuración adicional del modelo.
+        """
 
+        db_table = "modulos_profesionales"
 
-    # Devuelve el objeto como texto
     def __str__(self):
-        return f"{self.codigo_modulo} - {self.nombre_modulo}"
+        return (
+            f"Módulo: {self.codigo_modulo} | "
+            f"{self.nombre_modulo} | "
+            f"Ciclo: {self.id_ciclo}"
+        )

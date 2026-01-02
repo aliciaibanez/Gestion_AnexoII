@@ -1,0 +1,4 @@
+id_ciclo,codigo_modulo,nombre_modulo
+1,484,Bases de Datos
+1,485,Programación
+2,612,Desarrollo Web en Entorno Cliente

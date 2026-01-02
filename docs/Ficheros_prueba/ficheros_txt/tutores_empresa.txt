@@ -1,0 +1,3 @@
+id_empresa,id_persona,curso_academico
+1,7,2024-2025
+2,3,2024-2025
