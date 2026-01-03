@@ -18,10 +18,6 @@ class ModulosProfesionales(models.Model):
     nombre_modulo = models.CharField(max_length=255, blank=True, null=True)
 
     class Meta:
-        """
-        Configuración adicional del modelo.
-        """
-
         db_table = "modulos_profesionales"
 
     def __str__(self):

@@ -11,11 +11,6 @@ from .forms import CargosCentroForm, CSVUploadForm
 
 
 def gestionar_cargos_centro(request):
-    """
-    Vista para la gestión de cargos en centros educativos.
-    Permite inserción manual y carga masiva por CSV.
-    """
-
     form_manual = CargosCentroForm()
     form_csv = CSVUploadForm()
 

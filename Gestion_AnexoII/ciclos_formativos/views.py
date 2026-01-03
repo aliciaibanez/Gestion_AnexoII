@@ -9,11 +9,6 @@ from .models import CiclosFormativos
 
 
 def gestionar_ciclos(request):
-    """
-    Vista para la gestión de ciclos formativos.
-    Permite inserción manual, carga por CSV y listado de ciclos.
-    """
-
     form_manual = CiclosFormativosForm()
     form_csv = CSVUploadForm()
 

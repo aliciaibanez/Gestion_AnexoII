@@ -30,10 +30,6 @@ class CargosCentro(models.Model):
         db_table = "cargos_centro"
 
     def __str__(self):
-        """
-        Representación en texto del cargo.
-        """
-
         return (
             f"{self.tipo_cargo} | "
             f"Persona: {self.id_persona} | "
