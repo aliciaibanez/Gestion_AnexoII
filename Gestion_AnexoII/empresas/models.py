@@ -23,6 +23,7 @@ class Empresas(models.Model):
         return (
             f"CIF: {self.cif} | "
             f"{self.denominacion} | "
+            f"{self.direccion} | "
             f"{self.poblacion} | "
             f"{self.email} | "
             f"{self.telefono}"

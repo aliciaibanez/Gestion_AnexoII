@@ -1,4 +1,5 @@
 from django.db import models
+from .validators import validar_dni
 
 
 class Personas(models.Model):
@@ -8,34 +9,29 @@ class Personas(models.Model):
     Será el modelo de referencia para el resto de modelos del proyecto.
     """
 
-    id_persona = models.AutoField(primary_key=True)  # Clave primaria
-    
+    id_persona = models.AutoField(primary_key=True)
+
     nif_nie_pasaporte = models.CharField(
-        unique=True, max_length=20
-    )  # Campo único para evitar duplicados
-    
+        max_length=9,
+        unique=True,
+        validators=[validar_dni]
+    )
+
     nombre = models.CharField(max_length=100)
-    
+
     apellidos = models.CharField(max_length=100)
-    
-    email = models.CharField(max_length=150, blank=True, null=True)
-    
+
+    email = models.EmailField(blank=True, null=True)
+
     telefono = models.CharField(max_length=20, blank=True, null=True)
 
     class Meta:
-        """
-        Configuración adicional del modelo.
-        """
-
-        db_table = "personas"  # Nombre de la tabla en la base de datos
+        db_table = "personas"
 
     def __str__(self):
-        """
-        Representación en texto de la persona
-        """
         return (
             f"NIF: {self.nif_nie_pasaporte} | "
             f"Nombre: {self.nombre} {self.apellidos} | "
-            f"Email: {self.email} | "
-            f"Tel: {self.telefono}"
-        )  # Devuelve los datos de la persona
+            f"Email: {self.email or '-'} | "
+            f"Tel: {self.telefono or '-'}"
+        )

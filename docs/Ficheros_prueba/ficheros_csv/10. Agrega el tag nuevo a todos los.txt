@@ -1,0 +1,8 @@
+10. Agrega el tag "nuevo" a todos los productos que no lo tengan.
+db.productos.updateMany(
+	{},
+	{$addToSet:{tags:"nuevo"}})
+
+18. Elimina todos los usuarios cuyo arreglo hobbies esté vacío.
+db.productos.deleteMany(
+	{hobbies:{$size:0}})

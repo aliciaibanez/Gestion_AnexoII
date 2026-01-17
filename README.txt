@@ -16,3 +16,6 @@ Resto de tablas: Se rellenan solo con formularios ya que mezclan muchas relacion
 10 periodos_formacion
 11 planificacion_ra
 
+El validador de DNI se implantó al final del proceso de creación del proyecto por lo que, únicamente el DNI 12345678Z, es correcto. El resto son incorrectos.
+La carga masiva de datos a través de .CSV no comprueba que los DNI sean válidos.
+
